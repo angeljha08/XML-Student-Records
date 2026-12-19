@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Small information website presenting sample student records stored in XML.">
+<title>Record Structure | XML Student Records</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"></header>
+<main>
+<h1>Record Structure</h1>
+<section>
+<h2>Sample record with multiple subject entries</h2>
+<p>This is the XML of one student record, taken from the same XML text used by every page.</p>
+<pre id="xml"></pre>
+</section>
+<section>
+<h2>Meaning of each record field</h2>
+<div class="table-wrap">
+<table>
+<caption>Fields of a student record</caption>
+<thead><tr><th>Field</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>student (id attribute)</td><td>Unique identifier of the student: letter S followed by four digits.</td><td>S1001</td></tr>
+<tr><td>name</td><td>Full name of the student.</td><td>Aarav Sharma</td></tr>
+<tr><td>programme</td><td>Course the student is enrolled in. Used to group records.</td><td>B.Tech CSE</td></tr>
+<tr><td>year</td><td>Academic year of study (1 to 4).</td><td>2</td></tr>
+<tr><td>semester</td><td>Current semester (1 to 8).</td><td>3</td></tr>
+<tr><td>contact / email</td><td>Sample email address.</td><td>name@example.edu</td></tr>
+<tr><td>contact / phone</td><td>Sample phone number with 10 digits.</td><td>9858522765</td></tr>
+<tr><td>contact / city</td><td>City of residence.</td><td>Dehradun</td></tr>
+<tr><td>subject (code and name attributes)</td><td>Subject code and title. One student has many subject entries.</td><td>CS101, Data Structures</td></tr>
+<tr><td>marks (max attribute)</td><td>Marks obtained and the maximum marks.</td><td>78 out of 100</td></tr>
+<tr><td>attendance (attended and total attributes)</td><td>Classes attended and classes held for that subject.</td><td>36 of 42</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2>XML files in this project</h2>
+<ul>
+<li><a href="students.xml">students.xml</a> - the records, displayed with CSS (students.css)</li>
+<li><a href="students.dtd">students.dtd</a> - Document Type Definition for the records</li>
+<li><a href="students.xsd">students.xsd</a> - XML Schema with data types and patterns</li>
+</ul>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="data.js"></script>
+<script src="lib.js"></script>
+<script>
+buildShell("structure.html");
+var first = xmlText.match(/<student id[\s\S]*?<\/student>/)[0];
+document.getElementById("xml").textContent = first;
+</script>
+</body>
+</html>

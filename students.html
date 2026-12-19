@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Small information website presenting sample student records stored in XML.">
+<title>Student List | XML Student Records</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"></header>
+<main>
+<h1>Student List</h1>
+<section>
+<form id="filterForm">
+<label for="q">Search</label>
+<input type="text" id="q" placeholder="Name, ID or programme">
+<label for="prog">Programme</label>
+<select id="prog"><option value="">All programmes</option></select>
+</form>
+<p>
+<button type="button" id="b1" class="on">Table view</button>
+<button type="button" id="b2">Grouped by programme</button>
+</p>
+<p id="count"></p>
+<div id="out" class="table-wrap"></div>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="data.js"></script>
+<script src="lib.js"></script>
+<script>
+buildShell("students.html");
+var mode = 1;
+var progs = [];
+students.forEach(function (s) { if (progs.indexOf(s.programme) === -1) { progs.push(s.programme); } });
+progs.forEach(function (p) {
+  document.getElementById("prog").innerHTML += '<option value="' + p + '">' + p + "</option>";
+});
+
+function rowHtml(s) {
+  return "<tr><td>" + s.id + '</td><td><a href="student.html?id=' + s.id + '">' + s.name + "</a></td><td>" +
+    s.programme + "</td><td>" + s.year + "</td><td>" + s.semester + "</td><td>" + s.email +
+    '</td><td><a href="marks.html?id=' + s.id + '">Marks</a> | <a href="attendance.html?id=' + s.id + '">Attendance</a></td></tr>';
+}
+function tableHtml(list, caption) {
+  return "<table><caption>" + caption + "</caption><thead><tr><th>ID</th><th>Name</th><th>Programme</th><th>Year</th><th>Sem</th><th>Email</th><th>View</th></tr></thead><tbody>" +
+    list.map(rowHtml).join("") + "</tbody></table>";
+}
+function draw() {
+  var v = document.getElementById("q").value.toLowerCase();
+  var p = document.getElementById("prog").value;
+  var list = students.filter(function (s) {
+    return (s.id + s.name + s.programme).toLowerCase().indexOf(v) !== -1 && (p === "" || s.programme === p);
+  });
+  document.getElementById("count").innerHTML = "Showing " + list.length + " of " + students.length + " sample records";
+  var out = "";
+  if (mode === 1) {
+    out = tableHtml(list, "Sample student records");
+  } else {
+    progs.forEach(function (name) {
+      var group = list.filter(function (s) { return s.programme === name; });
+      if (group.length > 0) { out += "<h2>" + name + " (" + group.length + ")</h2>" + tableHtml(group, name + " students"); }
+    });
+  }
+  document.getElementById("out").innerHTML = out;
+}
+document.getElementById("filterForm").addEventListener("submit", function (e) { e.preventDefault(); });
+document.getElementById("q").addEventListener("input", draw);
+document.getElementById("prog").addEventListener("change", draw);
+document.getElementById("b1").addEventListener("click", function () {
+  mode = 1; this.className = "on"; document.getElementById("b2").className = ""; draw();
+});
+document.getElementById("b2").addEventListener("click", function () {
+  mode = 2; this.className = "on"; document.getElementById("b1").className = ""; draw();
+});
+draw();
+</script>
+</body>
+</html>

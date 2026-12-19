@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="studentRecords">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="student" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="name" type="xs:string"/>
+              <xs:element name="programme" type="xs:string"/>
+              <xs:element name="year">
+                <xs:simpleType><xs:restriction base="xs:integer">
+                  <xs:minInclusive value="1"/><xs:maxInclusive value="4"/>
+                </xs:restriction></xs:simpleType>
+              </xs:element>
+              <xs:element name="semester">
+                <xs:simpleType><xs:restriction base="xs:integer">
+                  <xs:minInclusive value="1"/><xs:maxInclusive value="8"/>
+                </xs:restriction></xs:simpleType>
+              </xs:element>
+              <xs:element name="contact">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="email" type="xs:string"/>
+                    <xs:element name="phone">
+                      <xs:simpleType><xs:restriction base="xs:string">
+                        <xs:pattern value="[0-9]{10}"/>
+                      </xs:restriction></xs:simpleType>
+                    </xs:element>
+                    <xs:element name="city" type="xs:string"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="subjects">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="subject" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="marks">
+                            <xs:complexType>
+                              <xs:simpleContent>
+                                <xs:extension base="xs:integer">
+                                  <xs:attribute name="max" type="xs:integer" use="required"/>
+                                </xs:extension>
+                              </xs:simpleContent>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="attendance">
+                            <xs:complexType>
+                              <xs:attribute name="attended" type="xs:integer" use="required"/>
+                              <xs:attribute name="total" type="xs:integer" use="required"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="code" type="xs:string" use="required"/>
+                        <xs:attribute name="name" type="xs:string" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="id" use="required">
+              <xs:simpleType><xs:restriction base="xs:string">
+                <xs:pattern value="S[0-9]{4}"/>
+              </xs:restriction></xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

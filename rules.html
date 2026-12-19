@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Small information website presenting sample student records stored in XML.">
+<title>Validation Rules | XML Student Records</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"></header>
+<main>
+<h1>Rules for Checking Record Correctness</h1>
+<section>
+<h2>Validation rules</h2>
+<ol id="rules"></ol>
+<p>The table runs every rule on every sample record when the page loads.</p>
+<div id="res" class="table-wrap"></div>
+</section>
+<section>
+<h2>Try the rules yourself</h2>
+<form id="checkForm">
+<p><label for="cid">Student ID</label><input type="text" id="cid" pattern="S[0-9]{4}" placeholder="S1009" required></p>
+<p><label for="cname">Name</label><input type="text" id="cname" placeholder="Full name" required></p>
+<p><label for="cemail">Email</label><input type="email" id="cemail" placeholder="name@example.edu" required></p>
+<p><label for="cphone">Phone</label><input type="text" id="cphone" pattern="[0-9]{10}" placeholder="10 digits" required></p>
+<p><label for="csem">Semester</label><input type="number" id="csem" min="1" max="8" required></p>
+<p><label for="cmarks">Marks (out of 100)</label><input type="number" id="cmarks" min="0" max="100" required></p>
+<p><button type="submit">Check record</button></p>
+</form>
+<p id="msg"></p>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="data.js"></script>
+<script src="lib.js"></script>
+<script>
+buildShell("rules.html");
+var ids = students.map(function (s) { return s.id; });
+var rules = [
+  ["Student ID must be the letter S followed by 4 digits", function (s) { return /^S[0-9]{4}$/.test(s.id); }],
+  ["Student ID must be unique", function (s) { return ids.filter(function (i) { return i === s.id; }).length === 1; }],
+  ["Name and programme must not be empty", function (s) { return s.name !== "" && s.programme !== ""; }],
+  ["Semester must be 1 to 8 and year must match the semester", function (s) { return s.semester >= 1 && s.semester <= 8 && s.year === Math.ceil(s.semester / 2); }],
+  ["Email must contain @ and a domain", function (s) { return /^[^@ ]+@[^@ ]+\.[a-z]+$/i.test(s.email); }],
+  ["Phone must have exactly 10 digits", function (s) { return /^[0-9]{10}$/.test(s.phone); }],
+  ["Each student must have at least one subject", function (s) { return s.subjects.length > 0; }],
+  ["Marks must be between 0 and the maximum marks", function (s) { return s.subjects.every(function (x) { return x.marks >= 0 && x.marks <= x.max; }); }],
+  ["Classes attended must not be more than total classes", function (s) { return s.subjects.every(function (x) { return x.attended <= x.total; }); }]
+];
+document.getElementById("rules").innerHTML = rules.map(function (r) { return "<li>" + r[0] + "</li>"; }).join("");
+var head = "<tr><th>ID</th>";
+rules.forEach(function (r, i) { head += "<th>R" + (i + 1) + "</th>"; });
+head += "<th>Result</th></tr>";
+var body = students.map(function (s) {
+  var row = "<tr><td>" + s.id + "</td>";
+  var all = true;
+  rules.forEach(function (r) {
+    var ok = r[1](s);
+    if (!ok) { all = false; }
+    row += '<td class="' + (ok ? "pass" : "fail") + '">' + (ok ? "Yes" : "No") + "</td>";
+  });
+  return row + '<td class="' + (all ? "pass" : "fail") + '">' + (all ? "Valid" : "Invalid") + "</td></tr>";
+}).join("");
+document.getElementById("res").innerHTML = "<table><caption>Rule results (R1 to R9)</caption><thead>" + head + "</thead><tbody>" + body + "</tbody></table>";
+
+// Client-side validation of the form with try-catch
+document.getElementById("checkForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var msg = document.getElementById("msg");
+  try {
+    var id = document.getElementById("cid").value;
+    if (!/^S[0-9]{4}$/.test(id)) { throw new Error("Student ID must be S plus 4 digits."); }
+    if (ids.indexOf(id) !== -1) { throw new Error("This Student ID already exists."); }
+    if (!/^[0-9]{10}$/.test(document.getElementById("cphone").value)) { throw new Error("Phone must have 10 digits."); }
+    var marks = Number(document.getElementById("cmarks").value);
+    if (marks < 0 || marks > 100) { throw new Error("Marks must be between 0 and 100."); }
+    msg.className = "pass";
+    msg.innerHTML = "Record passes all checks.";
+  } catch (err) {
+    msg.className = "fail";
+    msg.innerHTML = err.message;
+  }
+});
+</script>
+</body>
+</html>

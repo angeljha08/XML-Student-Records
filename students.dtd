@@ -1,0 +1,18 @@
+<!ELEMENT studentRecords (student+)>
+<!ELEMENT student (name, programme, year, semester, contact, subjects)>
+<!ATTLIST student id ID #REQUIRED>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT programme (#PCDATA)>
+<!ELEMENT year (#PCDATA)>
+<!ELEMENT semester (#PCDATA)>
+<!ELEMENT contact (email, phone, city)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT phone (#PCDATA)>
+<!ELEMENT city (#PCDATA)>
+<!ELEMENT subjects (subject+)>
+<!ELEMENT subject (marks, attendance)>
+<!ATTLIST subject code CDATA #REQUIRED name CDATA #REQUIRED>
+<!ELEMENT marks (#PCDATA)>
+<!ATTLIST marks max CDATA #REQUIRED>
+<!ELEMENT attendance EMPTY>
+<!ATTLIST attendance attended CDATA #REQUIRED total CDATA #REQUIRED>

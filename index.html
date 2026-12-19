@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Small information website presenting sample student records stored in XML.">
+<title>Home | XML Student Records</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"></header>
+<main>
+<section>
+<h1>XML Student Records</h1>
+<p>This small information website presents sample student records and explains how student information is organised. All records are stored in one XML document. The root element <code>&lt;studentRecords&gt;</code> holds many <code>&lt;student&gt;</code> elements, and each student has an identifier, name, programme, year, semester, contact details and a list of subjects with marks and attendance.</p>
+<p>Use the navigation bar to browse the list, open one record, see subject-wise marks and attendance, read what every field means and see the rules used to check that records are correct.</p>
+</section>
+<section>
+<h2>Collection summary</h2>
+<div class="stats" id="stats"></div>
+</section>
+<section>
+<h2>Find a student</h2>
+<form id="searchForm">
+<label for="q">Name or ID</label>
+<input type="text" id="q" placeholder="Type a name or ID">
+</form>
+<ul id="res"></ul>
+</section>
+<section>
+<h2>Explore the records</h2>
+<ul>
+<li><a href="students.html">Student list and table, grouped by programme</a></li>
+<li><a href="student.html">Student detail and academic details</a></li>
+<li><a href="marks.html">Subject-wise marks</a></li>
+<li><a href="attendance.html">Attendance</a></li>
+<li><a href="structure.html">Record structure and field meanings</a></li>
+<li><a href="rules.html">Rules for checking correctness</a></li>
+</ul>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="data.js"></script>
+<script src="lib.js"></script>
+<script>
+buildShell("index.html");
+var programmes = [];
+var subjectCount = 0;
+students.forEach(function (s) {
+  if (programmes.indexOf(s.programme) === -1) { programmes.push(s.programme); }
+  subjectCount += s.subjects.length;
+});
+document.getElementById("stats").innerHTML =
+  '<div class="stat"><b>' + students.length + "</b>Total sample student records</div>" +
+  '<div class="stat"><b>' + programmes.length + "</b>Programmes</div>" +
+  '<div class="stat"><b>' + subjectCount + "</b>Subject entries</div>";
+
+document.getElementById("searchForm").addEventListener("submit", function (e) { e.preventDefault(); });
+document.getElementById("q").addEventListener("input", function () {
+  var v = this.value.toLowerCase();
+  var out = "";
+  if (v !== "") {
+    var found = students.filter(function (s) { return (s.name + s.id).toLowerCase().indexOf(v) !== -1; });
+    out = found.map(function (s) {
+      return '<li><a href="student.html?id=' + s.id + '">' + s.id + " - " + s.name + "</a> (" + s.programme + ")</li>";
+    }).join("");
+    if (found.length === 0) { out = "<li>No match found.</li>"; }
+  }
+  document.getElementById("res").innerHTML = out;
+});
+</script>
+</body>
+</html>

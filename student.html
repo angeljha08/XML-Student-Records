@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Small information website presenting sample student records stored in XML.">
+<title>Student Detail | XML Student Records</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"></header>
+<main>
+<h1>Student Detail</h1>
+<section><div id="pick"></div></section>
+<section id="info"></section>
+<section id="academic"></section>
+</main>
+<footer id="foot"></footer>
+<script src="data.js"></script>
+<script src="lib.js"></script>
+<script>
+buildShell("student.html");
+setupPicker("pick", "student.html");
+var s = selectedStudent();
+var t = totals(s);
+document.getElementById("info").innerHTML = "<h2>" + s.name + "</h2><table><caption>Record of " + s.id + "</caption><tbody>" +
+  "<tr><th>Student ID</th><td>" + s.id + "</td><th>Programme</th><td>" + s.programme + "</td></tr>" +
+  "<tr><th>Year</th><td>" + s.year + "</td><th>Semester</th><td>" + s.semester + "</td></tr>" +
+  "<tr><th>Email</th><td>" + s.email + "</td><th>Phone</th><td>" + s.phone + "</td></tr>" +
+  '<tr><th>City</th><td colspan="3">' + s.city + "</td></tr></tbody></table>";
+document.getElementById("academic").innerHTML = "<h2>Academic details</h2><div class=\"stats\">" +
+  '<div class="stat"><b>' + t.m + " / " + t.mx + "</b>Total marks</div>" +
+  '<div class="stat"><b>' + t.mp + "%</b>Overall percentage (grade " + grade(t.mp) + ")</div>" +
+  '<div class="stat"><b>' + t.ap + "%</b>Overall attendance</div>" +
+  '<div class="stat"><b>' + s.subjects.length + "</b>Subjects</div></div>" +
+  '<p><a href="marks.html?id=' + s.id + '">See subject-wise marks</a> | <a href="attendance.html?id=' + s.id + '">See attendance</a></p>';
+</script>
+</body>
+</html>

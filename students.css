@@ -1,0 +1,6 @@
+studentRecords { display: block; font-family: Arial, sans-serif; padding: 10px; }
+student { display: block; border: 1px solid #1e3a8a; margin: 10px 0; padding: 8px; background: #f4f6fb; }
+name { display: block; font-weight: bold; font-size: 18px; color: #1e3a8a; }
+programme, year, semester, email, phone, city { display: block; }
+subjects, subject { display: block; margin-left: 20px; }
+marks, attendance { display: none; }

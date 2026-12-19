@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Small information website presenting sample student records stored in XML.">
+<title>Marks | XML Student Records</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"></header>
+<main>
+<h1>Subject-wise Marks</h1>
+<section><div id="pick"></div></section>
+<section id="out" class="table-wrap"></section>
+</main>
+<footer id="foot"></footer>
+<script src="data.js"></script>
+<script src="lib.js"></script>
+<script>
+buildShell("marks.html");
+setupPicker("pick", "marks.html");
+var s = selectedStudent();
+var t = totals(s);
+var rows = s.subjects.map(function (x) {
+  var p = percent(x.marks, x.max);
+  return "<tr><td>" + x.code + "</td><td>" + x.name + "</td><td>" + x.marks + "</td><td>" + x.max + "</td><td>" + p +
+    "</td><td>" + grade(p) + '</td><td><div class="bar"><i style="width:' + p + '%"></i></div></td></tr>';
+}).join("");
+document.getElementById("out").innerHTML = "<table><caption>" + s.name + " (" + s.id + ", " + s.programme + ", Semester " + s.semester +
+  ")</caption><thead><tr><th>Code</th><th>Subject</th><th>Marks</th><th>Max</th><th>%</th><th>Grade</th><th>Bar</th></tr></thead><tbody>" + rows +
+  "</tbody><tfoot><tr><th colspan=\"2\">Total</th><th>" + t.m + "</th><th>" + t.mx + "</th><th>" + t.mp + "</th><th>" + grade(t.mp) + "</th><th></th></tr></tfoot></table>";
+</script>
+</body>
+</html>
